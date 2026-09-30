@@ -130,3 +130,9 @@ body, a, button {
 a, button {
     transition: color 0.3s ease;
 }
+
+.about-p {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
