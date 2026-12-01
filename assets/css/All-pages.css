@@ -14,22 +14,13 @@ p {
     font-size: 40px;
 }
 
-button {
-    font-size: 40px;
-    border-radius: 5px;
-    border-style: none;
-}
-
 .topbar {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
     margin-left: auto;
     margin-right: auto;
-}
-
-.topbar-button {
-    margin-top: 10px;
-    margin-left: 10px;
-    margin-right: 10px;
 }
 
 .table {
@@ -81,11 +72,6 @@ body.dark-mode a:visited {
     color: aqua;
 }
 
-button.dark-mode {
-    color: white;
-    background-color: dimgrey;
-}
-
 /* Light Mode */
 body.light-mode {
     background-color: white;
@@ -98,11 +84,6 @@ body.light-mode a {
 
 body.light-mode a:visited {
     color: blue;
-}
-
-button.light-mode {
-    color: rgb(58, 58, 58);
-    background-color: darkgrey;
 }
 
 /* Dark mode styles using prefers-color-scheme */
@@ -122,12 +103,12 @@ button.light-mode {
 }
 
 /* Apply transitions to all elements with color changes */
-body, a, button {
+body, a {
     transition: all 0.3s ease;
 }
 
-/* For links and buttons */
-a, button {
+/* For links */
+a {
     transition: color 0.3s ease;
 }
 
@@ -136,3 +117,79 @@ a, button {
     margin-left: auto;
     margin-right: auto;
 }
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 46px;
+        line-height: 1.1;
+        padding: 0 12px;
+    }
+
+    p {
+        font-size: 24px;
+        line-height: 1.4;
+        padding: 0 12px;
+    }
+
+    a {
+        display: inline-block;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .topbar {
+        flex-wrap: nowrap;
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 4px;
+    }
+
+    .topbar > a {
+        flex: 0 0 auto;
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 22px;
+        white-space: nowrap;
+    }
+
+    .table {
+        width: 100%;
+        table-layout: fixed;
+        padding: 0 4px;
+    }
+
+    td {
+        display: table-cell;
+        width: 50%;
+        box-sizing: border-box;
+        padding: 6px;
+    }
+
+    td a {
+        min-height: 44px;
+        justify-content: center;
+        font-size: 18px;
+        white-space: nowrap;
+    }
+
+    img {
+        height: 44px;
+        width: 44px;
+    }
+
+    .projects {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .project-link {
+        font-size: 18px;
+    }
+
+}
+

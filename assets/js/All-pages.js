@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
   const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-  const toggleButton = document.getElementById("darkModeToggle");
   let storedTheme = localStorage.getItem("theme");
 
   const isPage = window.location.pathname.includes("/pages/");
@@ -68,17 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const initialTheme = prefersDarkScheme.matches ? "dark" : "light";
     applyTheme(initialTheme);
   }
-
-  // Toggle button to switch between dark and light modes
-  toggleButton.addEventListener("click", function () {
-    if (document.body.classList.contains("dark-mode")) {
-      applyTheme("light");
-      localStorage.setItem("theme", "light");
-    } else {
-      applyTheme("dark");
-      localStorage.setItem("theme", "dark");
-    }
-  });
 
   // Update theme if system preferences change and no stored preference exists
   prefersDarkScheme.addEventListener("change", function (e) {
