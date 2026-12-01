@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const toggleButton = document.getElementById("darkModeToggle");
   let storedTheme = localStorage.getItem("theme");
 
+  const isPage = window.location.pathname.includes("/pages/");
+  const iconBase = isPage ? "../assets/images/icons/" : "assets/images/icons/";
+
   // Define image mappings
   const imageMappings = {
     github: {
@@ -37,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     images.forEach((img) => {
       const key = img.getAttribute("data-key");
       if (imageMappings[key]) {
-        img.src = imageMappings[key][mode];
+        img.src = iconBase + imageMappings[key][mode];
       }
     });
   }
